@@ -116,7 +116,7 @@ function bp_wcv_no_admin_access() {
 	$user_roles = $current_user->roles;
 	$user_role  = array_shift( $user_roles );
 	if ( $user_role === 'vendor' ) {
-		bp_core_redirect( get_option( 'home' ) . '/' . $bp->pages->members->slug . '/' . bp_core_get_username( bp_loggedin_user_id() ) . '/vendor-dashboard' );
+		bp_core_redirect( trailingslashit( bp_wcv_get_user_domain( bp_loggedin_user_id() ) ) . 'vendor-dashboard/' );
 	}
 }
 
